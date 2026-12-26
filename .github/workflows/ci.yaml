@@ -64,7 +64,7 @@ jobs:
           kustomize version
 
       - name: update image tags
-        working-directory: infra/${{ env.INFRA_DIR }}
+        working-directory: ${{ env.INFRA_DIR }}
         env:
           SHORT: ${{ steps.sha.outputs.short }}
           OWNER: ${{ env.OWNER }}
