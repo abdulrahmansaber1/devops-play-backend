@@ -15,11 +15,8 @@ app = FastAPI(title="Auth Service", lifespan=lifespan)
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "auth", "version": "v4"}
+    return {"status": "ok", "service": "auth", "version": "v5"}
 
-@app.get("/health23")
-def health():
-    return {"status": "ok", "service": "auth3"}
 
 @app.post("/register", response_model=schemas.UserResponse, status_code=201)
 def register(payload: schemas.RegisterRequest, db: Session = Depends(get_db)):
