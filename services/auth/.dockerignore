@@ -1,0 +1,28 @@
+# --- Secrets: NEVER bake into an image ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- VCS / IDE / OS ---
+.git
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+
+# --- Docs / local files ---
+README.md
+*.md
+*.log
