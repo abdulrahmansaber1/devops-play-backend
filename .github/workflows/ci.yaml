@@ -81,7 +81,12 @@ jobs:
           SHORT="${SHORT::7}"
           for svc in auth products orders gateway; do
             kustomize edit set image \
-              "ghcr.io/${OWNER}/devops-play-${svc}=ghcr.io/${OWNER}/devops-play-${svc}:sha-${SHORT}"
+              "devops-play/${svc}=ghcr.io/${OWNER}/devops-play-${svc}:sha-${SHORT}"
+          done
+
+          kustomize build . > /tmp/devops-play.yaml
+          for svc in auth products orders gateway; do
+            grep -Fq "image: ghcr.io/${OWNER}/devops-play-${svc}:sha-${SHORT}" /tmp/devops-play.yaml
           done
 
       - name: Commit and push changes
