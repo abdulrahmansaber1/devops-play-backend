@@ -15,7 +15,7 @@ app = FastAPI(title="Auth Service", lifespan=lifespan)
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "auth"}
+    return {"status": "ok", "service": "auth", "version": "v3"}
 
 @app.get("/health23")
 def health():
