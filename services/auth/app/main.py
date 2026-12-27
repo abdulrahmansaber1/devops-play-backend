@@ -3,7 +3,7 @@ from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
-from .....services.auth.app import models, schemas, security
+from . import models, schemas, security
 from .database import Base, engine, get_db
 
 @asynccontextmanager
